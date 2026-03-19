@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UpsellRail Lab</title>
+    <meta
+      name="description"
+      content="UpsellRail Lab turns a base service into three paid upgrade lanes, add-on pricing logic, and a client-ready upsell summary."
+    />
+    <meta property="og:title" content="UpsellRail Lab" />
+    <meta
+      property="og:description"
+      content="Build cleaner service upgrades with stronger add-on pricing and a faster client-ready summary."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <section class="hero-main">
+          <p class="eyebrow">Add-on and upgrade builder</p>
+          <h1>UpsellRail Lab</h1>
+          <p class="lead">
+            Turn a signed base scope into three paid upgrade lanes, a cleaner
+            add-on price frame, and a forwardable client summary without
+            rebuilding your upsell message every time.
+          </p>
+        </section>
+        <aside class="hero-side">
+          <p class="eyebrow">Useful for</p>
+          <ul>
+            <li>Freelancers turning extras into profitable upgrades</li>
+            <li>Studios formalizing add-ons without scope confusion</li>
+            <li>Operators packaging expansion work into clearer paid lanes</li>
+          </ul>
+        </aside>
+      </header>
+
+      <main class="grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Upgrade Inputs</h2>
+            <p>Shape the add-on size, urgency, client posture, and value layers into a cleaner upsell path.</p>
+          </div>
+
+          <div class="form-grid">
+            <label class="field">
+              <span>Add-on type</span>
+              <select id="addonType">
+                <option value="extra page">Extra page</option>
+                <option value="feature add-on">Feature add-on</option>
+                <option value="reporting layer">Reporting layer</option>
+                <option value="optimization pass">Optimization pass</option>
+                <option value="support extension">Support extension</option>
+                <option value="training session">Training session</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Client stage</span>
+              <select id="clientStage">
+                <option value="active">Active project</option>
+                <option value="review" selected>Review stage</option>
+                <option value="postlaunch">Post-launch</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Base rate (USD)</span>
+              <input id="baseRate" type="number" min="25" max="1500" step="5" value="145" />
+            </label>
+
+            <label class="field">
+              <span>Add-on hours</span>
+              <input id="addonHours" type="number" min="1" max="200" step="1" value="6" />
+            </label>
+
+            <label class="field">
+              <span>Urgency</span>
+              <select id="urgency">
+                <option value="normal">Normal</option>
+                <option value="tight">Tight</option>
+                <option value="rush">Rush</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Upsell friction</span>
+              <input id="friction" type="range" min="1" max="5" step="1" value="3" />
+              <strong id="frictionValue">3 / 5</strong>
+            </label>
+
+            <label class="field">
+              <span>Buyer posture</span>
+              <select id="buyerPosture">
+                <option value="budget">Budget-sensitive</option>
+                <option value="balanced" selected>Balanced</option>
+                <option value="premium">Premium-ready</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Billing style</span>
+              <select id="billingStyle">
+                <option value="upfront">100% upfront</option>
+                <option value="split" selected>60/40 split</option>
+                <option value="milestone">50/30/20 split</option>
+              </select>
+            </label>
+
+            <label class="field field-wide">
+              <span>Requested upgrade</span>
+              <textarea id="upgradeRequest" rows="4">Client wants a paid add-on that increases scope beyond the signed baseline while keeping the workflow clean.</textarea>
+            </label>
+
+            <label class="field field-wide">
+              <span>Current baseline</span>
+              <textarea id="baselineScope" rows="4">Signed discovery, approved direction, implementation work, QA pass, final handoff</textarea>
+            </label>
+          </div>
+
+          <fieldset class="stack">
+            <legend>Chargeable layers</legend>
+            <label><input type="checkbox" value="priority queue" checked /> Priority queue</label>
+            <label><input type="checkbox" value="extra QA pass" checked /> Extra QA pass</label>
+            <label><input type="checkbox" value="stakeholder sync" /> Stakeholder sync</label>
+            <label><input type="checkbox" value="launch protection" /> Launch protection</label>
+            <label><input type="checkbox" value="support extension" checked /> Support extension</label>
+            <label><input type="checkbox" value="asset sourcing" /> Asset sourcing</label>
+          </fieldset>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Upgrade Output</h2>
+            <p>Keep the smallest lane narrow, anchor with the middle path, and let broad or rushed add-ons stay expensive.</p>
+          </div>
+
+          <div class="tier-grid">
+            <article class="tier">
+              <p class="tier-label">Light</p>
+              <strong id="lightPrice">$0</strong>
+              <span id="lightMeta"></span>
+            </article>
+            <article class="tier tier-featured">
+              <p class="tier-label">Core</p>
+              <strong id="corePrice">$0</strong>
+              <span id="coreMeta"></span>
+            </article>
+            <article class="tier">
+              <p class="tier-label">Expanded</p>
+              <strong id="expandedPrice">$0</strong>
+              <span id="expandedMeta"></span>
+            </article>
+          </div>
+
+          <div class="card-grid">
+            <article class="card">
+              <h3>Upsell Note</h3>
+              <p id="upsellNote"></p>
+            </article>
+            <article class="card">
+              <h3>Payment Rule</h3>
+              <p id="paymentNote"></p>
+            </article>
+            <article class="card">
+              <h3>Clause</h3>
+              <p id="clauseNote"></p>
+            </article>
+            <article class="card">
+              <h3>Margin Note</h3>
+              <p id="marginNote"></p>
+            </article>
+            <article class="card card-large">
+              <div class="card-head">
+                <h3>Client-Ready Upsell Summary</h3>
+                <button id="copySummary" type="button">Copy</button>
+              </div>
+              <textarea id="clientSummary" rows="10" readonly></textarea>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>
+          <p class="eyebrow">Crypto payment address</p>
+          <code id="walletAddress">0xB3e9568A9cbB624403743340358c85CCce130893</code>
+        </div>
+        <button id="copyWallet" type="button">Copy Wallet</button>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
